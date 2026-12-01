@@ -51,12 +51,9 @@ The look comes from [vensin.dev](https://vensin.dev). See it live on [github.com
          - uses: vxnsin/cozy-readme@v1
    ```
 
-4. Run the workflow once from the **Actions** tab.
+4. Run the workflow once from the Actions tab.
 
-The action does three things:
-- It renders every card into an `output` branch. That branch is force-pushed as a single commit, so it never grows.
-- It writes your `README.md`.
-- It runs again every night.
+The action renders every card into an `output` branch, which is force-pushed as a single commit so it never grows. It also writes your `README.md` and runs again every night.
 
 ## Action inputs
 
@@ -128,8 +125,8 @@ Text fields can use these placeholders:
 
 There are three ways, from least to most control:
 
-1. **Nothing.** The README is just the cards in order, plus `readme.before` and `readme.after`. This fits a profile.
-2. **Markers** in your existing README. This fits project repos. The action only fills the marked spots and leaves everything else as you wrote it:
+1. Nothing. The README is just the cards in order, plus `readme.before` and `readme.after`. This fits a profile.
+2. Markers in your existing README. This fits project repos. The action only fills the marked spots and leaves everything else as you wrote it:
 
    ```markdown
    # my project
@@ -142,7 +139,7 @@ There are three ways, from least to most control:
    ```
 
    `<!-- cozy:<id> -->` places a single card, and `<!-- cozy:cards -->` places all of them. After the first run each marker gets a matching `<!-- /cozy:<id> -->`. Don't edit anything between the two.
-3. **A template.** Add a `README.template.md` and set `template: README.template.md` on the action. In the template, `{{cards}}` inserts all cards and `{{card:<id>}}` inserts a single one.
+3. A template. Add a `README.template.md` and set `template: README.template.md` on the action. In the template, `{{cards}}` inserts all cards and `{{card:<id>}}` inserts a single one.
 
 ## Local preview
 
